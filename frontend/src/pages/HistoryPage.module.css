@@ -1,0 +1,181 @@
+.page { flex: 1; background: var(--bg); }
+
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── Stats grid ──────────────────────────────────────────────────────────── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.statCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+}
+.statVal {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -1px;
+}
+.statLabel { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+
+/* ── Filters ─────────────────────────────────────────────────────────────── */
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.dateInput {
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  transition: border-color 0.15s;
+}
+.dateInput:focus { border-color: var(--accent); }
+.dateInput::-webkit-calendar-picker-indicator { filter: invert(0.6); cursor: pointer; }
+
+.filterBtn {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  border: 1px solid var(--border-2);
+  background: var(--surface);
+  color: var(--text-2);
+  transition: all 0.15s;
+}
+.filterBtn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Loading skeletons ───────────────────────────────────────────────────── */
+.loadingState { display: flex; flex-direction: column; gap: 10px; }
+.skeleton {
+  height: 44px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────────── */
+.emptyState {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--text-3);
+}
+.emptyIcon { font-size: 40px; margin-bottom: 14px; }
+.emptyHint { font-size: 13px; margin-top: 6px; }
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.tableWrap { overflow-x: auto; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-3);
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 12px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.row:hover td { background: var(--surface); }
+
+.dateCell { color: var(--text-3); white-space: nowrap; }
+
+.inputText {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  cursor: default;
+}
+
+.levelPill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+
+.stressCell { font-weight: 500; color: var(--text); }
+
+.modeCell { color: var(--text-3); font-size: 12px; white-space: nowrap; }
+
+.deleteBtn {
+  font-size: 14px;
+  opacity: 0.25;
+  padding: 4px;
+  border-radius: 4px;
+  transition: opacity 0.15s, background 0.15s;
+}
+.deleteBtn:hover { opacity: 1; background: var(--high-dim); }
+
+/* ── Danger zone ─────────────────────────────────────────────────────────── */
+.dangerZone {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding: 20px 24px;
+  background: var(--high-dim);
+  border: 1px solid var(--high-border);
+  border-radius: var(--radius);
+  gap: 16px;
+}
+.dangerTitle { font-size: 14px; font-weight: 600; color: var(--high); margin-bottom: 4px; }
+.dangerDesc  { font-size: 12px; color: var(--text-3); }
+.dangerBtn {
+  padding: 9px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--high-border);
+  background: transparent;
+  color: var(--high);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dangerBtn:hover { background: var(--high); color: var(--bg); }
+
+@media (max-width: 700px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+  .content { padding: 24px 16px 60px; }
+}

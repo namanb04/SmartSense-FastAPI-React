@@ -1,0 +1,141 @@
+/* ── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  /* Background layers */
+  --bg:         #080a0d;
+  --surface:    #0f1217;
+  --surface-2:  #161b22;
+  --surface-3:  #1c2230;
+
+  /* Borders */
+  --border:     #1e2532;
+  --border-2:   #28334a;
+
+  /* Text */
+  --text:       #e2e8f4;
+  --text-2:     #8b97b0;
+  --text-3:     #4a5568;
+
+  /* Accent — the signature electric teal */
+  --accent:     #314296;
+  --accent-dim: rgba(139,92,246,0.10);
+  --accent-glow:rgba(0, 229, 195, 0.15);
+
+  /* Stress levels */
+  --low:        #00e5c3;
+  --low-dim:    rgba(0, 229, 195, 0.1);
+  --low-border: rgba(0, 229, 195, 0.3);
+
+  --moderate:   #f5a623;
+  --mod-dim:    rgba(245, 166, 35, 0.1);
+  --mod-border: rgba(245, 166, 35, 0.3);
+
+  --high:       #ff4757;
+  --high-dim:   rgba(255, 71, 87, 0.1);
+  --high-border:rgba(255, 71, 87, 0.3);
+
+  /* Typography */
+  --font-display: 'Manrope', sans-serif;
+  --font-mono:    'Inter', sans-serif;
+
+  /* Geometry */
+  --radius:     8px;
+  --radius-lg:  14px;
+  --shadow:     0 8px 40px rgba(0, 0, 0, 0.6);
+  --shadow-sm:  0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography helpers ─────────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+input, textarea {
+  font-family: var(--font-mono);
+  color: var(--text);
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ── Utility classes ────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.5); }
+  70%  { box-shadow: 0 0 0 14px rgba(255, 71, 87, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(255, 71, 87, 0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-up  { animation: fade-up  0.35s ease both; }
+.animate-fade-in  { animation: fade-in  0.25s ease both; }
+.animate-slide-in { animation: slide-in 0.3s  ease both; }

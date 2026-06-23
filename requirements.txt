@@ -1,0 +1,37 @@
+# SmartSense — Python dependencies for deployment
+# Note: torch is installed separately in the Dockerfile with the CPU-only build
+# to keep image size small. Don't add torch here or it will be installed twice.
+
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# ── Auth ──────────────────────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+
+# ── Supabase ──────────────────────────────────────────────────────────────────
+supabase==2.9.1
+httpx==0.27.2
+
+# ── Pydantic ──────────────────────────────────────────────────────────────────
+pydantic==2.9.2
+
+# ── ML ────────────────────────────────────────────────────────────────────────
+transformers==4.44.0
+librosa==0.10.2
+numpy==1.26.4
+soundfile==0.12.1
+
+# ── Model download ────────────────────────────────────────────────────────────
+gdown==5.2.0
+
+# ── Gemini ────────────────────────────────────────────────────────────────────
+google-generativeai==0.8.3
+
+# ── Plotting (needed by charts.py) ───────────────────────────────────────────
+plotly==5.24.1
+pandas==2.2.3
+
+# ── Env ───────────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1

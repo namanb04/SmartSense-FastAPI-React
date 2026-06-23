@@ -1,0 +1,41 @@
+# SmartSense .gitignore
+
+# ── Secrets — NEVER commit these ─────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# ── Model files — large binaries, downloaded at runtime ──────────────────────
+# Keep models/ directory but ignore the .pt files themselves.
+# They are downloaded from Google Drive on first startup.
+models/*.pt
+models/*.bin
+models/*.safetensors
+notebooks/ravdess_cache.pkl
+*.pkl
+
+# ── Node / React ──────────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
